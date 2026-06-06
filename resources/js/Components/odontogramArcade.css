@@ -1,0 +1,347 @@
+.odontogram-shell {
+    max-width: 620px;
+    margin: 0 auto;
+    display: grid;
+    gap: 8px;
+}
+
+.odontogram-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px 18px;
+    align-items: flex-start;
+}
+
+.odontogram-selection-card {
+    min-width: 196px;
+    padding: 12px 14px;
+    border-radius: 18px;
+    border: 1px solid #dbe7f3;
+    background: linear-gradient(180deg, #f8fbff 0%, #ffffff 100%);
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.04);
+}
+
+.odontogram-selection-kicker {
+    display: block;
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.odontogram-selection-card strong {
+    display: block;
+    margin-top: 6px;
+    color: #10213c;
+    font-size: 18px;
+}
+
+.odontogram-selection-card p {
+    margin: 6px 0 0;
+    color: #52637a;
+    font-weight: 600;
+}
+
+[data-theme="dark"] .odontogram-selection-card {
+    border-color: rgba(120, 184, 188, 0.22);
+    background:
+        linear-gradient(180deg, rgba(24, 57, 64, 0.94), rgba(19, 47, 53, 0.94)),
+        rgba(19, 47, 53, 0.94);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.05),
+        0 14px 32px rgba(0, 0, 0, 0.22);
+}
+
+[data-theme="dark"] .odontogram-selection-kicker {
+    color: #b8d3d5;
+}
+
+[data-theme="dark"] .odontogram-selection-card strong {
+    color: #eefafa;
+}
+
+[data-theme="dark"] .odontogram-selection-card p {
+    color: #c4dbdd;
+}
+
+.odontogram-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 16px;
+    align-items: center;
+    padding-top: 2px;
+}
+
+.odontogram-legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #475569;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.odontogram-legend-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(15, 23, 42, 0.14);
+}
+
+.odontogram-stage {
+    overflow: auto;
+    border-radius: 20px;
+    border: 1px solid #dbe7f3;
+    background:
+        radial-gradient(
+            circle at top,
+            rgba(255, 255, 255, 0.7),
+            transparent 28%
+        ),
+        linear-gradient(180deg, #fdfefe 0%, #f6f9ff 100%);
+    padding: 6px;
+}
+
+.odontogram-svg {
+    width: 100%;
+    max-width: 620px;
+    min-width: 500px;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+}
+
+.odontogram-gum-shape {
+    fill: #df90a1;
+}
+
+.odontogram-gum-shape.lower {
+    fill: #d88a9a;
+}
+
+.odontogram-gum-core {
+    fill: rgba(255, 255, 255, 0.14);
+}
+
+.odontogram-separator {
+    stroke: rgba(255, 255, 255, 0.88);
+    stroke-width: 6;
+    stroke-linecap: round;
+}
+
+.odontogram-midline {
+    stroke: rgba(255, 255, 255, 0.24);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-dasharray: 5 6;
+}
+
+.odontogram-arch-label {
+    fill: rgba(96, 30, 45, 0.84);
+    font-size: 16px;
+    font-weight: 700;
+    text-anchor: middle;
+    letter-spacing: 0.01em;
+    font-family: "Plus Jakarta Sans", "Segoe UI", sans-serif;
+}
+
+.odontogram-quadrant-label {
+    fill: #7b8798;
+    font-size: 11px;
+    font-weight: 700;
+    text-anchor: middle;
+    font-family: "Plus Jakarta Sans", "Segoe UI", sans-serif;
+    letter-spacing: 0.03em;
+}
+
+.odontogram-number {
+    fill: #556172;
+    font-size: 9.1px;
+    font-weight: 700;
+    text-anchor: middle;
+    transition:
+        fill 0.2s ease,
+        transform 0.2s ease;
+    font-family: "Plus Jakarta Sans", "Segoe UI", sans-serif;
+    dominant-baseline: middle;
+}
+
+.odontogram-number.is-active {
+    fill: #1d4ed8;
+    transform: translateY(-1px);
+}
+
+.odontogram-tooth {
+    --state-stroke: #16a34a;
+    --state-glow: rgba(22, 163, 74, 0.18);
+    transform-box: fill-box;
+    transform-origin: center;
+    transition:
+        transform 0.2s ease,
+        filter 0.2s ease,
+        opacity 0.2s ease;
+}
+
+.odontogram-tooth.healthy {
+    --state-stroke: #16a34a;
+    --state-glow: rgba(22, 163, 74, 0.18);
+}
+
+.odontogram-tooth.carie {
+    --state-stroke: #dc2626;
+    --state-glow: rgba(220, 38, 38, 0.18);
+}
+
+.odontogram-tooth.absent {
+    --state-stroke: #6b7280;
+    --state-glow: rgba(107, 114, 128, 0.18);
+    opacity: 0.34;
+}
+
+.odontogram-tooth.traitement {
+    --state-stroke: #2563eb;
+    --state-glow: rgba(37, 99, 235, 0.2);
+}
+
+.odontogram-tooth.upper .tooth {
+    filter: saturate(1.01);
+}
+
+.odontogram-tooth.upper .tooth-surface {
+    fill: rgba(255, 255, 255, 0.84);
+}
+
+.odontogram-tooth.lower .tooth-surface {
+    fill: rgba(248, 250, 252, 0.78);
+}
+
+.odontogram-tooth.lower .tooth-ridge {
+    stroke: rgba(100, 116, 139, 0.56);
+}
+
+.odontogram-tooth.is-interactive {
+    cursor: pointer;
+}
+
+.odontogram-tooth.is-interactive:hover {
+    transform: scale(1.026);
+    filter: drop-shadow(0 6px 12px rgba(13, 30, 61, 0.14));
+}
+
+.odontogram-tooth.is-active {
+    filter: drop-shadow(0 8px 14px var(--state-glow));
+}
+
+.tooth-shadow,
+.tooth-surface,
+.tooth-ridge,
+.tooth-carie-zone,
+.tooth-treatment-zone,
+.tooth-active-outline {
+    pointer-events: none;
+}
+
+.tooth-shadow {
+    fill: rgba(15, 23, 42, 0.08);
+    transform: translate(1px, 1.4px);
+}
+
+.tooth {
+    fill: #f8f8f8;
+    stroke: var(--state-stroke);
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition:
+        stroke 0.2s ease,
+        opacity 0.2s ease,
+        filter 0.2s ease;
+    outline: none;
+    cursor: pointer;
+}
+
+.tooth:focus-visible {
+    filter: drop-shadow(0 0 0 5px rgba(37, 99, 235, 0.18));
+}
+
+.tooth-surface {
+    fill: rgba(255, 255, 255, 0.78);
+}
+
+.tooth-ridge {
+    fill: none;
+    stroke: rgba(120, 136, 160, 0.46);
+    stroke-width: 1.1;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.tooth-carie-zone {
+    fill: rgba(220, 38, 38, 0.7);
+    stroke: rgba(127, 29, 29, 0.44);
+    stroke-width: 1;
+}
+
+.tooth-treatment-zone {
+    fill: rgba(37, 99, 235, 0.22);
+    stroke: rgba(37, 99, 235, 0.95);
+    stroke-width: 1.2;
+}
+
+.tooth-active-outline {
+    fill: none;
+    stroke: rgba(37, 99, 235, 0.22);
+    stroke-width: 4;
+}
+
+.odontogram-legend-dot.healthy {
+    background: #16a34a;
+}
+
+.odontogram-legend-dot.carie {
+    background: #dc2626;
+}
+
+.odontogram-legend-dot.absent {
+    background: #d1d5db;
+    border-color: #6b7280;
+}
+
+.odontogram-legend-dot.traitement {
+    background: #2563eb;
+}
+
+@media (max-width: 960px) {
+    .odontogram-toolbar {
+        flex-direction: column;
+    }
+
+    .odontogram-selection-card {
+        min-width: 0;
+        width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    .odontogram-shell {
+        max-width: 100%;
+    }
+
+    .odontogram-stage {
+        padding: 10px;
+    }
+
+    .odontogram-svg {
+        min-width: 470px;
+    }
+
+    .odontogram-arch-label {
+        font-size: 15px;
+    }
+
+    .odontogram-quadrant-label {
+        font-size: 10px;
+    }
+}
